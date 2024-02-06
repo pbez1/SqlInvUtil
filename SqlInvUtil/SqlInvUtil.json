@@ -1,0 +1,8 @@
+{
+    ".SqlInv_Server"    : "sdc-sqldbadb",
+    ".SqlInv_Database"  : "SqlInv",
+    ".SqlCmdParms"      : [
+                            "AbortOnError=True",
+                            "TrustServerCertificate=True"
+                            ]
+}
