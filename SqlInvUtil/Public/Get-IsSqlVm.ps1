@@ -1,4 +1,4 @@
-function Get-IsVM {
+function Get-IsSqlVm {
     [cmdletbinding()]
 
     Param(
@@ -17,7 +17,7 @@ function Get-IsVM {
         $is_vm
         }
     catch {
-        $msg = "Error (Get-IsVM): Unable to determine whether the server is a VM or not.  $_"
+        $msg = "Error (Get-IsSqlVm): Unable to determine whether the server is a VM or not.  $_"
         New-LogEntry @LoggingParms -LogMessage $msg
         throw $msg
         }

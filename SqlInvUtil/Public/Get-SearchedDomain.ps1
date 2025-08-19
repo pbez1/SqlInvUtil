@@ -16,7 +16,7 @@ function Get-SearchedDomain {
         )            
         
      try {
-        $searched_domain = (Get-DomainAndIP -Server $Server).DomainName
+        $searched_domain = (Get-PsDomainAndIP -Server $Server).DomainName
         $searched_domain
         }
     catch{

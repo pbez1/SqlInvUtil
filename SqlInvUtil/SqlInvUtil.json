@@ -1,4 +1,7 @@
 {
+    "MinVerPhaUtil"     : "1.28.0",
+    "MaxVerPhaUtil"     : "99.99.9999",
+
     ".SqlInv_Server"    : "sdc-sqldbadb",
     ".SqlInv_Database"  : "SqlInv",
     ".SqlCmdParms"      : [

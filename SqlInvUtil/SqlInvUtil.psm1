@@ -26,6 +26,20 @@ else {throw "Can't find '$ModuleName.json' file.  $_"}
 # Import Base Modules.
 Import-Module SqlServer -Global
 
+# Import Support Modules.
+if ($ImportFromDev) {
+    Write-Verbose "Importing modules from: $($ScriptRoot)"
+
+    # Import development modules.
+    Import-Module $LocalPhaUtil -Global -Force
+    }
+ else {
+    Write-Verbose "Importing modules from locally installed modules."
+
+    # Production: Import the modules from the system's installed modules.
+    Import-Module PhaUtil -MinimumVersion $conf_parms.MinVerPhaUtil -Global -ErrorAction Stop
+    }
+
 # Create the variables from the contents of the JSON file.  JSON elements preceeded by a period "." will
 # be instantiated as globals.  All other variables will be local to this module.
 # Get the JSON property names.  These will be the global variable names.

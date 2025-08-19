@@ -1,4 +1,4 @@
-function Get-AgentEmailEnabled {
+function Get-SqlAgentEmailEnabled {
     [cmdletbinding()]            
     
     param (
@@ -37,13 +37,13 @@ function Get-AgentEmailEnabled {
         }
     catch{
         if ($_ -match 'ManagedBatchParser.ParserException') {
-            $msg = "(Get-AgentEmailEnabled): Server Connection Failure"
+            $msg = "(Get-SqlAgentEmailEnabled): Server Connection Failure"
             New-LogEntry @LoggingParms -LogMessage $msg
             'server_connection_failure'
             throw "$msg"
             }
         else {
-            $msg = "(Get-AgentEmailEnabled): $_"
+            $msg = "(Get-SqlAgentEmailEnabled): $_"
             New-LogEntry @LoggingParms -LogMessage $msg
             throw "$msg"
             }

@@ -16,7 +16,6 @@ function Get-SysInfo {
         )
 
         try {
-            # Write a status row to the exec_log.  Create a new batch as specified in the $BatchNo parameter (<0 = new batch; 0 = Do nothing; >0 Use this batch number)
             $sql = "
                 declare @rslt varchar(max); 
                 set @rslt = dbo.uf_get_sysinfo('$SysInfoParm');

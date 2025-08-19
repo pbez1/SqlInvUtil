@@ -44,12 +44,12 @@ function Clear-PsTableContents {
                 
     try {
         if ($PSCmdlet.ShouldProcess($table_nm, "clear table")) {
-            $log_msg = Invoke-Sqlcmd @sql_parms -ServerInstance $SqlInvServer -Database $SqlInvDatabase -Query $sql
-            New-LogEntry @LoggingParms -LogMessage $log_msg.message
+            $log_msg = (Invoke-Sqlcmd @sql_parms -ServerInstance $SqlInvServer -Database $SqlInvDatabase -Query $sql).message
+            New-LogEntry -LogMessage $log_msg -LogBatch $LogBatch
             }
         }
     catch {
-        New-LogEntry @LoggingParms -LogMessage $log_msg 
+        New-LogEntry -LogMessage $log_msg -LogBatch $LogBatch
         throw "$log_msg : $_"
         }
     }

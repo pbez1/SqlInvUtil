@@ -1,4 +1,4 @@
-function Get-NewLogBatch {
+function Get-NewDsiLogBatch {
     [cmdletbinding()]
 
     Param(
@@ -36,7 +36,7 @@ function Get-NewLogBatch {
             }
         }
     catch {
-        throw "Error (Get-NewLogBatch): Unable to create a new log batch. $_"
+        throw "Error (Get-NewDsiLogBatch): Unable to create a new log batch. $_"
         }
     }
 
